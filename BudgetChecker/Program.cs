@@ -71,7 +71,18 @@ internal class Program
     }
     public static void ListExpense()
     {
-        Console.WriteLine("You have selected the ListExpense");
+        //check if the list is empty
+        if (expenses.Count == 0)
+        {
+            Console.WriteLine("No expenses recorded yet.");
+        }
+        else
+        {
+            foreach (var expense in expenses)
+            {
+                Console.WriteLine($"{expense.Date:yyyy-MM-dd} | {expense.Description} | {expense.Amount}");
+            }
+        }
         Console.WriteLine("Press Enter to return to the menu...");
         Console.ReadLine();
     }
