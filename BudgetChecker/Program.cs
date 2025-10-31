@@ -8,7 +8,7 @@ internal class Program
 
 
 
-    public static void AddExpense(List<Expense> expenses)
+    public static void AddExpense()
     {
         Console.WriteLine("\n--- Add New Expense ---");
 
