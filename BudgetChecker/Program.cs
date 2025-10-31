@@ -5,9 +5,6 @@ internal class Program
 {
     static List<Expense> expenses = new List<Expense>();
 
-
-
-
     public static void AddExpense()
     {
         Console.WriteLine("\n--- Add New Expense ---");
@@ -55,7 +52,20 @@ internal class Program
     }
     public static void ViewSummary()
     {
-        Console.WriteLine("You have selected the ViewSummary");
+        Console.WriteLine("\n--- Expense Summary ---");
+
+        // Calculate the total of all expenses
+        decimal total = 0;
+        foreach (var exp in expenses)
+        {
+            total += exp.Amount;    //Get the amount of all the expenses from the list.
+        }
+
+        // Show the total in currency format
+        Console.WriteLine($"Total Expenses: {total:C}");
+        Console.WriteLine("Press Enter to return to the menu...");
+        Console.ReadLine();
+
         Console.WriteLine("Press Enter to return to the menu...");
         Console.ReadLine();
     }
