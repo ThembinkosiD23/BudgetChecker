@@ -3,14 +3,53 @@ using System.Security.Cryptography.X509Certificates;
 
 internal class Program
 {
+    static List<Expense> expenses = new List<Expense>();
 
 
 
-    public static void AddExpense()
+
+    public static void AddExpense(List<Expense> expenses)
     {
-        Console.WriteLine("You have selected the AddExpense");
-        Console.WriteLine("Press Enter to return to the menu...");
-        Console.ReadLine();
+        Console.WriteLine("\n--- Add New Expense ---");
+
+        // Ask for a short description of the expense
+        Console.Write("Enter expense description: ");
+        string description = Console.ReadLine() ?? "No description";    
+
+        // Ask for the amount spent, and make sure it’s a valid number
+        Console.Write("Enter amount: ");
+        decimal amount;
+
+        // Keep asking until the user enters a valid number
+        while (!decimal.TryParse(Console.ReadLine(), out amount))
+        {
+            Console.Write("Invalid input. Please enter a valid number: ");
+        }
+
+        // Ask for the date of the expense
+        Console.Write("Enter date (yyyy-mm-dd) or press Enter for today: ");
+        string dateInput = Console.ReadLine();
+        DateTime date;
+
+        // If user just presses Enter, use today's date
+        if (string.IsNullOrWhiteSpace(dateInput))
+            date = DateTime.Now;
+        // If the user types something invalid, show a message and use today's date
+        else if (!DateTime.TryParse(dateInput, out date))
+        {
+            Console.WriteLine("Invalid date, using today's date instead.");
+            date = DateTime.Now;
+        }
+
+        // Create a new Expense object and add it to the list
+        expenses.Add(new Expense
+        {
+            Description = description,
+            Amount = amount,
+            Date = date
+        });
+
+      
     }
     public  static void ViewSummary()
     {
@@ -88,3 +127,10 @@ internal class Program
 
 }
 
+
+class Expense
+{
+    public string Description { get; set; } 
+    public decimal Amount { get; set; }  
+    public DateTime Date { get; set; }
+}
