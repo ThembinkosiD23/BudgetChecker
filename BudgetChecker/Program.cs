@@ -14,7 +14,7 @@ internal class Program
 
         // Ask for a short description of the expense
         Console.Write("Enter expense description: ");
-        string description = Console.ReadLine() ?? "No description";    
+        string description = Console.ReadLine() ?? "No description";
 
         // Ask for the amount spent, and make sure it’s a valid number
         Console.Write("Enter amount: ");
@@ -49,9 +49,11 @@ internal class Program
             Date = date
         });
 
-      
+        Console.WriteLine("Press Enter to return to the menu...");
+        Console.ReadLine();
+
     }
-    public  static void ViewSummary()
+    public static void ViewSummary()
     {
         Console.WriteLine("You have selected the ViewSummary");
         Console.WriteLine("Press Enter to return to the menu...");
