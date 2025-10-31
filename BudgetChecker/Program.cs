@@ -78,7 +78,8 @@ internal class Program
         }
         else
         {
-            foreach (var expense in expenses)
+            foreach (var expense in expenses)   //get details of all the expenses
+
             {
                 Console.WriteLine($"{expense.Date:yyyy-MM-dd} | {expense.Description} | {expense.Amount}");
             }
@@ -88,7 +89,61 @@ internal class Program
     }
     public static void EditOrDelete()
     {
-        Console.WriteLine("You have selected the edit/delete");
+        Console.WriteLine("\n--- Edit or Delete Expense ---");
+
+        // If there are no expenses, stop here
+        if (expenses.Count == 0)
+        {
+            Console.WriteLine("No expenses to edit or delete.");
+            Console.ReadLine();
+            return;
+        }
+
+        // Show all expenses with numbers 
+        for (int i = 0; i < expenses.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {expenses[i].Description} - {expenses[i].Amount:C} on {expenses[i].Date:yyyy-MM-dd}");
+        }
+
+        // Ask which expense to edit or delete
+        Console.Write("\nEnter the number of the expense to edit/delete: ");
+        if (int.TryParse(Console.ReadLine(), out int index) && index > 0 && index <= expenses.Count)
+        {
+            Console.Write("Enter 'E' to edit or 'D' to delete: ");
+            string action = Console.ReadLine()?.ToUpper();
+
+            if (action == "D")
+            {
+                // Remove the expense from the list
+                expenses.RemoveAt(index - 1);
+                Console.WriteLine("Expense deleted.");
+            }
+            else if (action == "E")
+            {
+                // Edit existing details
+                Console.Write("New description (leave blank to keep current): ");
+                string newDesc = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(newDesc))
+                    expenses[index - 1].Description = newDesc;
+
+                Console.Write("New amount (leave blank to keep current): ");
+                string newAmount = Console.ReadLine();
+                if (decimal.TryParse(newAmount, out decimal amt))
+                    expenses[index - 1].Amount = amt;
+
+                Console.Write("New date (leave blank to keep current): ");
+                string newDate = Console.ReadLine();
+                if (DateTime.TryParse(newDate, out DateTime dt))
+                    expenses[index - 1].Date = dt;
+
+                Console.WriteLine("Expense updated.");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid selection.");
+        }
+
         Console.WriteLine("Press Enter to return to the menu...");
         Console.ReadLine();
 
